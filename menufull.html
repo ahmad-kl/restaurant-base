@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Menu | DEMO Restaurant</title>
+<meta name="description" content="Explore the complete DEMO restaurant food menu.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --caramel:#C1843B;
+  --red:#CD1B1C;
+  --wine:#2E0505;
+  --rust:#86311C;
+  --black:#080706;
+  --cream:#F4E8D7;
+  --grey:#A69B90;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:var(--sans)}
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+
+.container{width:92%;max-width:1250px;margin:auto}
+
+/* HEADER */
+.topline{
+ height:4px;
+ background:linear-gradient(90deg,var(--caramel),var(--red),var(--wine),var(--rust))
+}
+
+header{
+ height:70px;
+ border-bottom:1px solid #ffffff20;
+ background:#100c09;
+ position:sticky;
+ top:0;
+ z-index:10
+}
+
+.nav{
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ width:92%;
+ max-width:1250px;
+ margin:auto
+}
+
+.logo{font:italic 23px var(--serif)}
+.logo span{color:var(--caramel)}
+
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:11px;color:#ddd;transition:.2s}
+.nav-links a:hover{color:var(--caramel)}
+.nav-links .active{color:var(--caramel)}
+.back-link{border-bottom:1px solid var(--caramel);padding-bottom:6px}
+
+.menu-toggle{
+ display:none;
+ border:0;
+ background:none;
+ color:white;
+ font-size:25px;
+ cursor:pointer
+}
+
+/* PAGE INTRO */
+.page-intro{
+ text-align:center;
+ padding:85px 15px 55px;
+ background:
+ radial-gradient(ellipse at top,#431b0e 0%,transparent 65%),
+ #080706
+}
+
+.eyebrow{
+ color:var(--caramel);
+ letter-spacing:3px;
+ font-size:10px;
+ font-weight:600
+}
+
+.page-intro h1{
+ font:400 clamp(43px,7vw,76px)/1.1 var(--serif);
+ margin:15px 0
+}
+
+.page-intro h1 em{color:var(--caramel)}
+.page-intro p{
+ max-width:520px;
+ margin:auto;
+ color:#aaa098;
+ font-size:12px;
+ line-height:1.9
+}
+
+.breadcrumb{
+ margin-top:25px;
+ color:#8d8177;
+ font-size:10px
+}
+.breadcrumb a{color:var(--caramel)}
+
+/* MENU CONTROLS */
+.menu-section{padding:20px 0 90px}
+
+.menu-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ margin-bottom:28px
+}
+
+.menu-heading{
+ font:400 26px var(--serif)
+}
+.menu-heading span{color:var(--caramel)}
+
+.search-box{
+ width:260px;
+ border:1px solid #ffffff35;
+ display:flex;
+ align-items:center;
+ padding:0 13px;
+ height:42px;
+ gap:10px
+}
+.search-box span{color:var(--caramel)}
+.search-box input{
+ width:100%;
+ background:none;
+ border:0;
+ outline:none;
+ color:white;
+ font-size:11px
+}
+.search-box input::placeholder{color:#81776f}
+
+/* FILTERS */
+.filters{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-bottom:32px
+}
+
+.filter-btn{
+ border:1px solid #ffffff30;
+ color:#c6bbb0;
+ background:transparent;
+ padding:10px 17px;
+ font-size:10px;
+ cursor:pointer;
+ transition:.25s
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+ background:var(--red);
+ border-color:var(--red);
+ color:white
+}
+
+/* FOOD GRID */
+.food-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:20px
+}
+
+.food-card{
+ background:#151311;
+ border:1px solid #ffffff0c;
+ overflow:hidden;
+ transition:.3s;
+ min-width:0
+}
+
+.food-card:hover{
+ transform:translateY(-5px);
+ border-color:#c1843b55
+}
+
+.food-image{
+ aspect-ratio:1.35;
+ overflow:hidden;
+ background:#21160f;
+ position:relative
+}
+
+.food-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.4s
+}
+
+.food-card:hover .food-image img{transform:scale(1.06)}
+
+.food-category{
+ position:absolute;
+ top:11px;
+ left:11px;
+ background:#080706d9;
+ color:var(--caramel);
+ padding:6px 9px;
+ font-size:8px;
+ letter-spacing:1px;
+ text-transform:uppercase
+}
+
+.food-info{padding:14px}
+
+.food-info h3{
+ font:500 15px var(--serif);
+ line-height:1.4
+}
+
+.food-info p{
+ font-size:10px;
+ line-height:1.7;
+ color:#999087;
+ margin-top:7px;
+ min-height:34px
+}
+
+.food-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:14px;
+ border-top:1px solid #ffffff18;
+ padding-top:12px
+}
+
+.price{
+ color:var(--caramel);
+ font-size:14px;
+ font-weight:600
+}
+
+.order-link{
+ font-size:9px;
+ color:#eee;
+ border-bottom:1px solid var(--rust);
+ padding-bottom:4px
+}
+
+.order-link:hover{color:var(--caramel)}
+
+.no-results{
+ display:none;
+ text-align:center;
+ padding:55px 15px;
+ color:var(--grey);
+ font-size:13px
+}
+
+/* BOTTOM CTA */
+.menu-cta{
+ background:linear-gradient(110deg,#2e0505,#4b1b0c);
+ padding:55px 20px;
+ text-align:center
+}
+.menu-cta h2{
+ font:400 30px var(--serif);
+ margin-bottom:12px
+}
+.menu-cta p{
+ font-size:11px;
+ color:#c6b6aa;
+ line-height:1.8
+}
+.cta-btn{
+ display:inline-block;
+ margin-top:22px;
+ padding:13px 23px;
+ background:var(--caramel);
+ color:#170c07;
+ font-size:10px;
+ font-weight:600
+}
+
+/* FOOTER */
+footer{
+ background:var(--cream);
+ color:#17120f;
+ padding:35px 0 0
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.2fr .8fr .8fr 1fr;
+ gap:30px;
+ padding-bottom:30px
+}
+.footer-logo{font:italic 24px var(--serif)}
+.footer-logo span{color:var(--rust)}
+.footer-col h3{font-size:11px;margin-bottom:13px}
+.footer-col p,.footer-col a{
+ display:block;
+ color:#635a52;
+ font-size:9px;
+ line-height:2
+}
+.footer-col a:hover{color:var(--red)}
+.footer-bottom{
+ border-top:1px solid #c9bdb0;
+ padding:15px 0;
+ display:flex;
+ justify-content:space-between;
+ font-size:9px;
+ color:#645a51
+}
+.footer-wordmark{
+ font:400 clamp(55px,12vw,150px)/.85 var(--serif);
+ text-align:center;
+ white-space:nowrap;
+ overflow:hidden;
+ letter-spacing:-5px
+}
+
+/* WHATSAPP */
+.whatsapp{
+ position:fixed;
+ right:22px;
+ bottom:22px;
+ width:56px;
+ height:56px;
+ display:grid;
+ place-items:center;
+ background:#25d366;
+ color:white;
+ border:3px solid #ffffff40;
+ border-radius:50%;
+ z-index:20;
+ box-shadow:0 4px 20px #0008;
+ transition:.25s
+}
+.whatsapp:hover{transform:scale(1.1)}
+.whatsapp svg{width:28px;height:28px;fill:white}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+ .food-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:650px){
+ header{height:62px}
+ .menu-toggle{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:62px;
+  left:0;
+  width:100%;
+  background:#100c09;
+  padding:22px 5%;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:18px
+ }
+ .nav-links.show{display:flex}
+ .page-intro{padding:65px 15px 40px}
+ .menu-section{padding:15px 0 65px}
+ .menu-top{align-items:flex-start;flex-direction:column}
+ .search-box{width:100%}
+ .filters{gap:7px;margin-bottom:22px}
+ .filter-btn{padding:9px 12px;font-size:9px}
+ .food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .food-info{padding:10px}
+ .food-info h3{font-size:12px}
+ .food-info p{font-size:9px;min-height:42px}
+ .food-bottom{margin-top:10px;padding-top:9px}
+ .price{font-size:12px}
+ .order-link{font-size:8px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:25px 15px}
+ .footer-bottom{flex-direction:column;gap:8px}
+ .footer-wordmark{letter-spacing:-3px}
+}
+
+@media(max-width:360px){
+ .food-grid{gap:8px}
+ .food-info h3{font-size:11px}
+ .food-info p{font-size:8px}
+ .food-category{font-size:7px;padding:5px 7px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<header>
+ <nav class="nav">
+  <a href="index.html" class="logo">DEMO <span>✦</span></a>
+
+  <button class="menu-toggle" aria-label="Open navigation">☰</button>
+
+  <div class="nav-links">
+   <a href="index.html">Home</a>
+   <a href="menufull.html" class="active">Menu</a>
+   <a href="index.html#about">About</a>
+   <a href="index.html#gallery">Gallery</a>
+   <a href="index.html#contact">Contact</a>
+   <a href="index.html" class="back-link">← Back Home</a>
+  </div>
+ </nav>
+</header>
+
+<section class="page-intro">
+ <div class="eyebrow">DISCOVER OUR KITCHEN</div>
+ <h1>Our Full <em>Menu</em></h1>
+ <p>
+  Explore our collection of delicious creations,
+  thoughtfully prepared with fresh ingredients,
+  bold flavours and a passion for great food.
+ </p>
+ <div class="breadcrumb">
+  <a href="index.html">Home</a> / Full Menu
+ </div>
+</section>
+
+<section class="menu-section">
+ <div class="container">
+
+  <div class="menu-top">
+   <h2 class="menu-heading">Explore <span>Our Dishes</span></h2>
+
+   <label class="search-box">
+    <span>⌕</span>
+    <input type="search" id="foodSearch" placeholder="Search your favourite food...">
+   </label>
+  </div>
+
+  <div class="filters">
+   <button class="filter-btn active" data-filter="all">All Items</button>
+   <button class="filter-btn" data-filter="starters">Starters</button>
+   <button class="filter-btn" data-filter="main">Main Course</button>
+   <button class="filter-btn" data-filter="biriyani">Biriyani</button>
+   <button class="filter-btn" data-filter="pizza">Pizza</button>
+   <button class="filter-btn" data-filter="burgers">Burgers</button>
+   <button class="filter-btn" data-filter="desserts">Desserts</button>
+   <button class="filter-btn" data-filter="drinks">Drinks</button>
+  </div>
+
+  <div class="food-grid" id="foodGrid">
+
+   <!-- STARTERS -->
+   <article class="food-card" data-category="starters">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Fresh salad" loading="lazy">
+     <span class="food-category">Starters</span>
+    </div>
+    <div class="food-info">
+     <h3>Garden Fresh Salad</h3>
+     <p>Fresh greens, vegetables and a light house dressing.</p>
+     <div class="food-bottom"><span class="price">₹149</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="starters">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?auto=format&fit=crop&w=700&q=85" alt="Chicken starter" loading="lazy">
+     <span class="food-category">Starters</span>
+    </div>
+    <div class="food-info">
+     <h3>Spicy Chicken Bites</h3>
+     <p>Juicy chicken pieces tossed in a spicy house seasoning.</p>
+     <div class="food-bottom"><span class="price">₹229</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="starters">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85" alt="Crispy snacks" loading="lazy">
+     <span class="food-category">Starters</span>
+    </div>
+    <div class="food-info">
+     <h3>Crispy Veg Rolls</h3>
+     <p>Golden rolls filled with fresh vegetables and herbs.</p>
+     <div class="food-bottom"><span class="price">₹129</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <!-- MAIN COURSE -->
+   <article class="food-card" data-category="main">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=85" alt="Main course meal" loading="lazy">
+     <span class="food-category">Main Course</span>
+    </div>
+    <div class="food-info">
+     <h3>Grilled Chicken Meal</h3>
+     <p>Perfectly grilled chicken served with sides and sauce.</p>
+     <div class="food-bottom"><span class="price">₹299</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="main">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Vegetarian meal" loading="lazy">
+     <span class="food-category">Main Course</span>
+    </div>
+    <div class="food-info">
+     <h3>Vegetable Special Meal</h3>
+     <p>A wholesome combination of seasonal vegetables and spices.</p>
+     <div class="food-bottom"><span class="price">₹199</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <!-- BIRIYANI -->
+   <article class="food-card" data-category="biriyani">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=700&q=85" alt="Chicken biriyani" loading="lazy">
+     <span class="food-category">Biriyani</span>
+    </div>
+    <div class="food-info">
+     <h3>Chicken Dum Biriyani</h3>
+     <p>Fragrant basmati rice layered with delicious chicken masala.</p>
+     <div class="food-bottom"><span class="price">₹220</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="biriyani">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=700&q=85" alt="Beef biriyani" loading="lazy">
+     <span class="food-category">Biriyani</span>
+    </div>
+    <div class="food-info">
+     <h3>Beef Dum Biriyani</h3>
+     <p>Richly spiced beef cooked with aromatic basmati rice.</p>
+     <div class="food-bottom"><span class="price">₹250</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="biriyani">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?auto=format&fit=crop&w=700&q=85" alt="Vegetable biriyani" loading="lazy">
+     <span class="food-category">Biriyani</span>
+    </div>
+    <div class="food-info">
+     <h3>Veg Dum Biriyani</h3>
+     <p>Aromatic rice cooked with fresh vegetables and spices.</p>
+     <div class="food-bottom"><span class="price">₹180</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <!-- PIZZA -->
+   <article class="food-card" data-category="pizza">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85" alt="Cheese pizza" loading="lazy">
+     <span class="food-category">Pizza</span>
+    </div>
+    <div class="food-info">
+     <h3>Classic Cheese Pizza</h3>
+     <p>Classic pizza topped with cheese and our special sauce.</p>
+     <div class="food-bottom"><span class="price">₹249</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="pizza">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85" alt="Chicken pizza" loading="lazy">
+     <span class="food-category">Pizza</span>
+    </div>
+    <div class="food-info">
+     <h3>Chicken Supreme Pizza</h3>
+     <p>Loaded with chicken, cheese and signature toppings.</p>
+     <div class="food-bottom"><span class="price">₹329</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="pizza">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=85" alt="Vegetable pizza" loading="lazy">
+     <span class="food-category">Pizza</span>
+    </div>
+    <div class="food-info">
+     <h3>Garden Veggie Pizza</h3>
+     <p>Fresh vegetables, cheese and signature sauce.</p>
+     <div class="food-bottom"><span class="price">₹279</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <!-- BURGERS -->
+   <article class="food-card" data-category="burgers">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="Classic burger" loading="lazy">
+     <span class="food-category">Burgers</span>
+    </div>
+    <div class="food-info">
+     <h3>Classic Beef Burger</h3>
+     <p>Juicy patty, fresh lettuce and signature sauce.</p>
+     <div class="food-bottom"><span class="price">₹199</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="burgers">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=700&q=85" alt="Chicken burger" loading="lazy">
+     <span class="food-category">Burgers</span>
+    </div>
+    <div class="food-info">
+     <h3>Crispy Chicken Burger</h3>
+     <p>Crispy chicken with fresh vegetables and sauce.</p>
+     <div class="food-bottom"><span class="price">₹189</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <!-- DESSERTS -->
+   <article class="food-card" data-category="desserts">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=85" alt="Ice cream dessert" loading="lazy">
+     <span class="food-category">Desserts</span>
+    </div>
+    <div class="food-info">
+     <h3>Classic Ice Cream</h3>
+     <p>Cool and creamy dessert with your favourite flavour.</p>
+     <div class="food-bottom"><span class="price">₹99</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="desserts">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Chocolate cake" loading="lazy">
+     <span class="food-category">Desserts</span>
+    </div>
+    <div class="food-info">
+     <h3>Chocolate Fudge Cake</h3>
+     <p>Rich chocolate cake with a smooth finish.</p>
+     <div class="food-bottom"><span class="price">₹149</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="desserts">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85" alt="Fruit dessert" loading="lazy">
+     <span class="food-category">Desserts</span>
+    </div>
+    <div class="food-info">
+     <h3>Fresh Fruit Dessert</h3>
+     <p>A refreshing selection of seasonal fruits.</p>
+     <div class="food-bottom"><span class="price">₹129</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <!-- DRINKS -->
+   <article class="food-card" data-category="drinks">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85" alt="Fresh drinks" loading="lazy">
+     <span class="food-category">Drinks</span>
+    </div>
+    <div class="food-info">
+     <h3>Fresh Fruit Mocktail</h3>
+     <p>A refreshing blend of fruits and flavours.</p>
+     <div class="food-bottom"><span class="price">₹119</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="drinks">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=85" alt="Iced tea" loading="lazy">
+     <span class="food-category">Drinks</span>
+    </div>
+    <div class="food-info">
+     <h3>Chilled Iced Tea</h3>
+     <p>Freshly brewed tea served over ice.</p>
+     <div class="food-bottom"><span class="price">₹89</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+   <article class="food-card" data-category="drinks">
+    <div class="food-image">
+     <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=85" alt="Milkshake" loading="lazy">
+     <span class="food-category">Drinks</span>
+    </div>
+    <div class="food-info">
+     <h3>Chocolate Milkshake</h3>
+     <p>Thick, creamy and full of chocolate flavour.</p>
+     <div class="food-bottom"><span class="price">₹139</span><a class="order-link" href="#contact">ORDER ↗</a></div>
+    </div>
+   </article>
+
+  </div>
+
+  <div class="no-results" id="noResults">
+   No food items found. Try another search.
+  </div>
+
+ </div>
+</section>
+
+<section class="menu-cta">
+ <h2>Good Food. Great Moments.</h2>
+ <p>Have a question or want to place an order?<br>Get in touch with our team.</p>
+ <a href="https://wa.me/917510173642?text=Hello%20DEMO%2C%20I%20would%20like%20to%20know%20about%20the%20menu." class="cta-btn" target="_blank" rel="noopener">CONTACT US ON WHATSAPP ↗</a>
+</section>
+
+<footer id="contact">
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div class="footer-col">
+    <div class="footer-logo">DEMO <span>✦</span></div>
+    <p>A place dedicated to serving delicious food, memorable meals and great hospitality.</p>
+   </div>
+
+   <div class="footer-col">
+    <h3>Quick Links</h3>
+    <a href="index.html">Home</a>
+    <a href="menufull.html">Full Menu</a>
+    <a href="index.html#about">About Us</a>
+    <a href="index.html#gallery">Gallery</a>
+   </div>
+
+   <div class="footer-col">
+    <h3>Information</h3>
+    <a href="YOUR_PRIVACY_POLICY_LINK">Privacy Policy</a>
+    <a href="YOUR_TERMS_LINK">Terms & Conditions</a>
+    <a href="YOUR_REFUND_POLICY_LINK">Refund Policy</a>
+   </div>
+
+   <div class="footer-col">
+    <h3>Contact</h3>
+    <p>Phone: +91 7510173642</p>
+    <p>Email: YOUR_EMAIL_ADDRESS</p>
+    <p>Address: YOUR_RESTAURANT_ADDRESS</p>
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© 2026 DEMO. All Rights Reserved.</span>
+   <span>Designed for great dining experiences.</span>
+  </div>
+
+ </div>
+
+ <div class="footer-wordmark">DEMO</div>
+</footer>
+
+<a href="https://wa.me/917510173642?text=Hello%20DEMO" class="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+ <svg viewBox="0 0 32 32">
+  <path d="M16.02 3C8.86 3 3.04 8.82 3.04 15.98c0 2.28.6 4.5 1.73 6.46L3 29l6.72-1.76a12.94 12.94 0 0 0 6.3 1.62h.01c7.15 0 12.97-5.82 12.97-12.98A12.9 12.9 0 0 0 25.2 6.7 12.88 12.88 0 0 0 16.02 3Zm.01 23.67h-.01a10.76 10.76 0 0 1-5.48-1.5l-.4-.24-3.99 1.05 1.07-3.9-.26-.4a10.74 10.74 0 1 1 9.07 4.99Zm5.9-8.05c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.7.16-.22.32-.81 1.03-.99 1.24-.18.22-.36.24-.68.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.6-1.89-1.79-2.21-.18-.32-.02-.49.14-.65.15-.14.32-.37.48-.55.16-.18.21-.32.32-.54.1-.22.05-.41-.03-.57-.08-.16-.71-1.72-.97-2.36-.25-.62-.51-.54-.7-.55h-.6c-.22 0-.57.08-.87.4-.29.32-1.12 1.09-1.12 2.65s1.15 3.08 1.31 3.29c.16.22 2.26 3.45 5.48 4.84.77.33 1.37.53 1.84.68.77.25 1.47.21 2.02.13.62-.09 1.88-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.14-.29-.22-.61-.38Z"/>
+ </svg>
+</a>
+
+<script>
+// MOBILE NAVIGATION
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+    menuToggle.textContent = navLinks.classList.contains('show') ? '✕' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+      menuToggle.textContent = '☰';
+    });
+  });
+}
+
+// CATEGORY FILTER + SEARCH
+const filterButtons = document.querySelectorAll('.filter-btn');
+const foodCards = document.querySelectorAll('.food-card');
+const searchInput = document.getElementById('foodSearch');
+const noResults = document.getElementById('noResults');
+
+let selectedCategory = 'all';
+
+function filterMenu() {
+  const search = searchInput ? searchInput.value.toLowerCase().trim() : '';
+  let visible = 0;
+
+  foodCards.forEach(card => {
+    const category = card.dataset.category;
+    const text = card.textContent.toLowerCase();
+    const categoryMatch = selectedCategory === 'all' || category === selectedCategory;
+    const searchMatch = text.includes(search);
+    const show = categoryMatch && searchMatch;
+
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+
+  if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+    selectedCategory = button.dataset.filter;
+    filterMenu();
+  });
+});
+
+if (searchInput) searchInput.addEventListener('input', filterMenu);
+
+// WHATSAPP FOOD ORDER
+const restaurantWhatsApp = '917510173642';
+
+document.querySelectorAll('.order-link').forEach(orderButton => {
+  orderButton.addEventListener('click', event => {
+    event.preventDefault();
+
+    const foodCard = orderButton.closest('.food-card');
+    if (!foodCard) return;
+
+    const foodName = foodCard.querySelector('.food-info h3')?.textContent.trim() || 'Menu item';
+    const price = foodCard.querySelector('.price')?.textContent.trim() || '';
+
+    const message = `Hello DEMO Restaurant! I would like to order: ${foodName}. Price: ${price}. Please confirm availability.`;
+    const whatsappURL = `https://wa.me/${restaurantWhatsApp}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+  });
+});
+</script>
+
+</body>
+</html>

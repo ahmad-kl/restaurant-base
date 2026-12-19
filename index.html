@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO | Restaurant Experience</title>
+<meta name="description" content="Discover exceptional food and unforgettable dining experiences.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --caramel:#C1843B;
+  --red:#CD1B1C;
+  --wine:#2E0505;
+  --rust:#86311C;
+  --black:#080706;
+  --cream:#F4E8D7;
+  --grey:#a69b90;
+  --line:#ffffff20;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--black);color:var(--cream);font-family:var(--sans);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.container{width:92%;max-width:1250px;margin:auto}
+.section{padding:85px 0}
+.muted{color:var(--grey)}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--caramel);font-weight:600}
+.section-title{font:500 clamp(30px,4vw,48px)/1.15 var(--serif);margin-top:12px}
+.section-title em{color:var(--caramel);font-weight:400}
+.section-description{font-size:12px;line-height:1.9;color:#aaa098}
+.small-link{font-size:10px;border-bottom:1px solid var(--caramel);padding-bottom:5px;display:inline-block;margin-top:20px}
+.small-link:hover{color:var(--caramel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;font-size:10px;letter-spacing:.4px;transition:.3s}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#a91213;transform:translateY(-2px)}
+.btn-outline{border:1px solid #ffffff60}
+.btn-outline:hover{border-color:var(--caramel);color:var(--caramel)}
+.btn-cream{background:var(--cream);color:var(--wine)}
+.btn-cream:hover{background:var(--caramel)}
+
+/* NAVIGATION */
+.topline{height:4px;background:linear-gradient(90deg,var(--caramel),var(--red),var(--wine),var(--rust))}
+header{height:70px;position:absolute;top:4px;left:0;width:100%;z-index:20;border-bottom:1px solid #ffffff25;background:#08070638;backdrop-filter:blur(7px)}
+.nav{width:92%;max-width:1250px;height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font:italic 20px var(--serif);white-space:nowrap}
+.brand span{color:var(--caramel)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-size:10px;color:#eee;transition:.2s}
+.nav-links a:hover{color:var(--caramel)}
+.nav-book{border-bottom:1px solid var(--caramel);padding-bottom:6px}
+.nav-toggle{display:none;background:none;border:0;color:white;font-size:24px;cursor:pointer}
+
+/* HERO */
+.hero{min-height:640px;height:90vh;max-height:800px;position:relative;display:flex;align-items:center;background:#24140e;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,#080706c9 0%,#08070675 50%,#08070635 100%),linear-gradient(0deg,#0807068a,transparent 45%),url('YOUR_HERO_IMAGE_URL');background-position:center;background-size:cover}
+.hero-content{position:relative;z-index:2;width:92%;max-width:1250px;margin:auto;padding-top:50px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero-heading{font:400 clamp(58px,9vw,115px)/.92 var(--sans);letter-spacing:-5px;text-transform:uppercase}
+.hero-heading span{display:block}
+.hero-heading .amp{font-size:.82em}
+.hero-copy{max-width:410px;justify-self:end;padding-top:50px}
+.hero-copy p{font-size:12px;line-height:2;color:#eee}
+.hero-copy .btn{margin-top:23px}
+.hero-bottom{position:absolute;bottom:30px;left:4%;font-size:9px;letter-spacing:1.5px;max-width:180px;line-height:1.7;color:#eee}
+.hero-index{position:absolute;right:4%;bottom:30px;font-size:10px;color:#eee}
+
+/* ABOUT */
+.about{background:#080706}
+.about-grid{display:grid;grid-template-columns:1fr .85fr;gap:65px;align-items:center}
+.about-copy h2{font:400 clamp(28px,3vw,40px)/1.2 var(--sans);max-width:560px}
+.script-line{font:italic 16px var(--serif);color:var(--caramel);margin:13px 0}
+.about-copy p{font-size:11px;line-height:1.9;color:#aaa098;margin-top:12px;max-width:570px}
+.hours{margin-top:25px;max-width:460px}
+.hours h3{font:500 18px var(--serif);margin-bottom:12px}
+.hour-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:9px;color:#c5b9ae}
+.about-image{height:350px;background:#24140e;overflow:hidden}
+.about-image img{transition:.5s}
+.about-image:hover img{transform:scale(1.04)}
+
+/* FEATURES */
+.features{background:#171615;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10;padding:25px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.feature{display:flex;align-items:center;gap:12px;padding:5px 15px;border-right:1px solid var(--line)}
+.feature:last-child{border:0}
+.feature-icon{width:39px;height:39px;flex-shrink:0;border:1px solid #ffffff35;border-radius:50%;display:grid;place-items:center;color:var(--caramel);font-size:17px}
+.feature h3{font:500 12px var(--serif)}
+.feature p{font-size:9px;line-height:1.5;color:#999;margin-top:4px}
+
+/* SIGNATURE MENU */
+.signatures{text-align:center}
+.signature-head{margin-bottom:30px}
+.signature-head .script-line{margin-bottom:0}
+.food-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.food-card{min-width:0;text-align:left;background:#151311;overflow:hidden;transition:.25s}
+.food-card:hover{transform:translateY(-4px)}
+.food-image{height:auto;aspect-ratio:1.35;background:#292019;overflow:hidden}
+.food-image img{transition:.4s}
+.food-card:hover .food-image img{transform:scale(1.06)}
+.food-info{padding:11px 12px 14px}
+.food-info h3{font:500 13px var(--serif)}
+.food-info p{font-size:9px;color:#a69b90;margin-top:5px;line-height:1.5}
+.food-info strong{display:block;color:var(--caramel);font-size:11px;margin-top:8px;font-weight:500}
+.view-menu{text-align:center;margin-top:30px}
+
+/* RECIPES */
+.recipes{background:#191817}
+.recipe-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:45px;align-items:center}
+.recipe-list{margin-top:22px}
+.recipe-item{padding:12px 0;border-bottom:1px solid #ffffff28}
+.recipe-item h3{font:italic 16px var(--serif)}
+.recipe-item p{font-size:10px;color:#aaa;margin-top:5px;line-height:1.6}
+.recipe-images{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:160px 160px;gap:8px}
+.recipe-images img{min-height:0}
+.recipe-images .recipe-tall{grid-row:span 2}
+
+/* STORY */
+.story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}
+.story-image{height:350px;background:#21160f}
+.story-copy h2{font:400 clamp(28px,3vw,40px)/1.2 var(--sans)}
+.story-copy p{font-size:11px;color:#aaa098;line-height:1.9;margin-top:15px}
+
+/* GALLERY */
+.gallery-section{background:#171615}
+.gallery-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.gallery-controls{display:flex;gap:8px}
+.gallery-controls button{width:34px;height:34px;background:none;border:1px solid #ffffff45;color:white;cursor:pointer}
+.gallery-controls button:hover{background:var(--rust)}
+.gallery-track{display:grid;grid-auto-columns:235px;grid-auto-flow:column;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:12px}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-card{scroll-snap-align:start;min-width:0}
+.gallery-card img{height:175px;background:#302018}
+.gallery-card h3{font:500 12px var(--serif);margin-top:10px}
+.gallery-card p{font-size:9px;color:#aaa;margin-top:4px;line-height:1.5}
+
+/* BIG PHOTO STRIP */
+.photo-strip{height:300px;position:relative;background:#24140e;overflow:hidden}
+.photo-strip img{opacity:.65}
+.photo-strip:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08070690,transparent,#08070670)}
+.photo-strip-text{position:absolute;z-index:2;inset:0;display:grid;place-items:center;text-align:center;font:italic 34px var(--serif);color:white}
+
+/* FOOTER */
+footer{background:var(--cream);color:#17120f;padding:45px 0 0}
+.footer-grid{display:grid;grid-template-columns:1fr .7fr .8fr 1.3fr;gap:35px;padding-bottom:30px}
+.footer-brand{font:italic 23px var(--serif)}
+.footer-brand span{color:var(--rust)}
+.footer-col h3{font-size:11px;margin-bottom:15px}
+.footer-col p,.footer-col a{display:block;font-size:9px;line-height:2;color:#635a52}
+.footer-col a:hover{color:var(--red)}
+.newsletter{display:flex;border:1px solid #aaa39a;border-radius:20px;margin-top:12px;overflow:hidden}
+.newsletter input{min-width:0;flex:1;background:transparent;border:0;padding:10px;font-size:9px;outline:none}
+.newsletter button{border:0;background:var(--rust);color:white;padding:0 13px;font-size:9px;cursor:pointer}
+.socials{display:flex;gap:10px;margin-top:16px}
+.socials a{width:27px;height:27px;border:1px solid #aaa39a;border-radius:50%;display:grid;place-items:center;font-size:10px}
+.footer-bottom{border-top:1px solid #c9bdb0;padding:15px 0;display:flex;justify-content:space-between;gap:15px;font-size:9px;color:#645a51}
+.footer-wordmark{font:400 clamp(55px,12vw,155px)/.85 var(--serif);letter-spacing:-5px;text-align:center;white-space:nowrap;overflow:hidden;color:#16110e}
+
+/* WHATSAPP */
+.whatsapp{position:fixed;bottom:22px;right:22px;width:57px;height:57px;border-radius:50%;background:#25d366;color:white;z-index:99;display:grid;place-items:center;box-shadow:0 4px 20px #0008;border:3px solid #ffffff35;transition:.25s}
+.whatsapp:hover{transform:scale(1.1)}
+.whatsapp svg{width:28px;height:28px;fill:white}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  .nav-links{gap:15px}
+  .about-grid{gap:30px}
+  .feature{padding:5px}
+  .feature p{font-size:8px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+  .container{width:90%}
+  .section{padding:60px 0}
+  header{height:65px}
+  .nav-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:65px;left:0;width:100%;background:#100c09;padding:22px 6%;flex-direction:column;align-items:flex-start;gap:19px}
+  .nav-links.active{display:flex}
+  .hero{height:650px;min-height:650px}
+  .hero-content{grid-template-columns:1fr;align-content:center;gap:30px;padding-top:50px}
+  .hero-heading{font-size:clamp(58px,14vw,85px)}
+  .hero-copy{justify-self:start;padding:0;max-width:350px}
+  .hero-copy p{font-size:11px}
+  .hero-bottom{font-size:8px}
+  .about-grid,.story-grid{grid-template-columns:1fr;gap:25px}
+  .about-image{height:270px;order:2}
+  .feature-grid{grid-template-columns:1fr 1fr;gap:18px}
+  .feature{border:0}
+  .food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .food-info{padding:9px}
+  .food-info h3{font-size:12px}
+  .recipe-layout{grid-template-columns:1fr;gap:25px}
+  .recipe-images{grid-template-rows:125px 125px}
+  .story-image{height:270px}
+  .gallery-track{grid-auto-columns:190px}
+  .gallery-card img{height:145px}
+  .photo-strip{height:220px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:25px 18px}
+  .footer-bottom{flex-direction:column}
+  .footer-wordmark{letter-spacing:-3px}
+}
+@media(max-width:380px){
+  .food-grid{gap:8px}
+  .food-info h3{font-size:11px}
+  .feature-icon{width:32px;height:32px}
+  .feature h3{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<!-- HEADER -->
+<header>
+  <nav class="nav">
+    <a href="#home" class="brand">DEMO <span>✦</span></a>
+
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/917510173642?text=Hello%20DEMO%2C%20I%20would%20like%20to%20book%20a%20table." class="nav-book" target="_blank" rel="noopener">Book Now ↗</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div>
+      <h1 class="hero-heading">
+        <span>DEMO</span>
+        <span class="amp">& DINING</span>
+      </h1>
+    </div>
+
+    <div class="hero-copy">
+      <p>
+        Bringing people together through bold flavours and
+        unforgettable dining experiences. Discover our passion
+        for exceptional food and warm hospitality.
+      </p>
+      <a href="menufull.html" class="btn btn-red">EXPLORE MENU ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    A PLACE TO ENJOY<br>EXCEPTIONAL FOOD
+  </div>
+  <div class="hero-index">01 / WELCOME</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container about-grid">
+
+    <div class="about-copy">
+      <div class="eyebrow">ABOUT OUR RESTAURANT</div>
+
+      <h2 style="margin-top:14px">
+        Bringing Bold Flavor To Every Table.
+      </h2>
+
+      <div class="script-line">A Taste Worth Remembering.</div>
+
+      <p>
+        DEMO is dedicated to crafting dishes that blend
+        traditional recipes with modern culinary techniques.
+        Every plate is prepared using fresh, locally sourced
+        ingredients and served with care.
+      </p>
+
+      <p>
+        Our goal is to create an inviting atmosphere where
+        friends and families can gather, celebrate and enjoy
+        beautiful food together.
+      </p>
+
+      <div class="hours">
+        <h3>Opening Hours</h3>
+        <div class="hour-row">
+          <span>Monday - Saturday</span>
+          <span>10AM - 11PM</span>
+          <span>Dinner</span>
+        </div>
+        <div class="hour-row">
+          <span>Lunch</span>
+          <span>12PM - 3PM</span>
+          <span>Happy Hours</span>
+        </div>
+      </div>
+
+      <a class="small-link" href="https://wa.me/917510173642?text=Hello%20DEMO%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener">CONTACT US ↗</a>
+    </div>
+
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1776763255189-3c8237aec808?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Restaurant dining experience">
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container feature-grid">
+
+    <div class="feature">
+      <div class="feature-icon">♧</div>
+      <div>
+        <h3>Fresh Ingredients</h3>
+        <p>Seasonal and fresh ingredients.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">♧</div>
+      <div>
+        <h3>Cozy Seating</h3>
+        <p>A warm and inviting space.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✧</div>
+      <div>
+        <h3>Fast Service</h3>
+        <p>Friendly and attentive service.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">♧</div>
+      <div>
+        <h3>Easy Takeaway</h3>
+        <p>Fresh food, ready to go.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SIGNATURE MENU -->
+<section class="section signatures" id="menu">
+  <div class="container">
+
+    <div class="signature-head">
+      <div class="eyebrow">OUR KITCHEN COLLECTION</div>
+      <h2 class="section-title">Our <em>Signatures</em></h2>
+      <div class="script-line">Delicious Food Made With Care.</div>
+    </div>
+
+    <div class="food-grid">
+
+      <article class="food-card">
+        <div class="food-image">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85" alt="Grilled herb chicken platter">
+        </div>
+        <div class="food-info">
+          <h3>Grilled Herb Chicken Platter</h3>
+          <p>Freshly prepared with aromatic herbs.</p>
+          <strong>₹249</strong>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <div class="food-image">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="Roasted vegetable medley">
+        </div>
+        <div class="food-info">
+          <h3>Roasted Vegetable Medley</h3>
+          <p>A colourful selection of vegetables.</p>
+          <strong>₹199</strong>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <div class="food-image">
+          <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=85" alt="Smoked paneer delight">
+        </div>
+        <div class="food-info">
+          <h3>Smoked Paneer Delight</h3>
+          <p>Soft paneer with balanced spices.</p>
+          <strong>₹229</strong>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <div class="food-image">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=85" alt="Charred lamb skewers">
+        </div>
+        <div class="food-info">
+          <h3>Charred Lamb Skewers</h3>
+          <p>Smoky, tender and delicious.</p>
+          <strong>₹299</strong>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <div class="food-image">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Garden fresh salad">
+        </div>
+        <div class="food-info">
+          <h3>Garden Fresh Salad Bowl</h3>
+          <p>Fresh greens and seasonal produce.</p>
+          <strong>₹149</strong>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <div class="food-image">
+          <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=700&q=85" alt="Spiced seafood platter">
+        </div>
+        <div class="food-info">
+          <h3>Spiced Seafood Platter</h3>
+          <p>Fresh seafood with house spices.</p>
+          <strong>₹349</strong>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <div class="food-image">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85" alt="Wood fired pizza">
+        </div>
+        <div class="food-info">
+          <h3>Wood-Fired Vegetable Pizza</h3>
+          <p>Fresh toppings and golden crust.</p>
+          <strong>₹259</strong>
+        </div>
+      </article>
+
+      <article class="food-card">
+        <div class="food-image">
+          <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=85" alt="Classic butter chicken">
+        </div>
+        <div class="food-info">
+          <h3>Classic Butter Chicken</h3>
+          <p>A rich and creamy favourite.</p>
+          <strong>₹279</strong>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="view-menu">
+      <a href="menufull.html" class="btn btn-red">VIEW FULL MENU ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section class="section recipes" id="recipes">
+  <div class="container recipe-layout">
+
+    <div>
+      <div class="eyebrow">FROM OUR KITCHEN</div>
+      <h2 class="section-title">Recipes</h2>
+      <div class="script-line">Discover Our Favourite Creations.</div>
+
+      <p class="section-description">
+        Explore some of our kitchen's most-loved recipes,
+        crafted with the same care and passion.
+      </p>
+
+      <div class="recipe-list">
+        <div class="recipe-item">
+          <h3>Burgers</h3>
+          <p>A juicy flame-grilled classic layered with fresh ingredients.</p>
+        </div>
+        <div class="recipe-item">
+          <h3>Pizza</h3>
+          <p>Wood-fired and topped with fresh ingredients.</p>
+        </div>
+        <div class="recipe-item">
+          <h3>Pasta</h3>
+          <p>A rich, comforting favourite made fresh in-house.</p>
+        </div>
+      </div>
+
+      <a href="menufull.html" class="small-link">VIEW FULL MENU ↗</a>
+    </div>
+
+    <div class="recipe-images">
+      <img class="recipe-tall" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85" alt="Restaurant recipe">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85" alt="Fresh food">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=85" alt="Dining experience">
+    </div>
+
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section">
+  <div class="container story-grid">
+
+    <div class="story-image">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Restaurant interior">
+    </div>
+
+    <div class="story-copy">
+      <div class="eyebrow">THE EXPERIENCE</div>
+      <h2 style="margin-top:15px">
+        An Unforgettable Dining Experience.
+      </h2>
+      <div class="script-line">Where Every Dish Tells A Story.</div>
+
+      <p>
+        From the moment you walk through our doors,
+        discover a welcoming atmosphere designed to
+        make every visit memorable.
+      </p>
+
+      <p>
+        Every dish is prepared with quality ingredients,
+        genuine care and a passion for exceptional flavour.
+      </p>
+
+      <p>
+        Come together, celebrate and enjoy moments
+        worth sharing.
+      </p>
+
+      <a href="https://wa.me/917510173642?text=Hello%20DEMO%2C%20I%20would%20like%20to%20know%20more." class="small-link" target="_blank" rel="noopener">CONTACT US ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery-section" id="gallery">
+  <div class="container">
+
+    <div class="gallery-heading">
+      <div>
+        <div class="eyebrow">A LOOK INSIDE</div>
+        <h2 class="section-title">DEMO <em>Gallery</em></h2>
+      </div>
+
+      <div class="gallery-controls">
+        <button id="galleryPrev" aria-label="Previous">←</button>
+        <button id="galleryNext" aria-label="Next">→</button>
+      </div>
+    </div>
+
+    <div class="gallery-track" id="galleryTrack">
+
+      <article class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85" alt="Food gallery">
+        <h3>Grilled Herb Chicken</h3>
+        <p>Tender chicken with aromatic herbs.</p>
+      </article>
+
+      <article class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="Food gallery">
+        <h3>Charred Vegetable Platter</h3>
+        <p>A colourful selection of vegetables.</p>
+      </article>
+
+      <article class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=85" alt="Food gallery">
+        <h3>Smoked Paneer Delight</h3>
+        <p>Soft paneer with rich spices.</p>
+      </article>
+
+      <article class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=700&q=85" alt="Food gallery">
+        <h3>Spiced Seafood Skewers</h3>
+        <p>Fresh seafood with house seasoning.</p>
+      </article>
+
+      <article class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=85" alt="Food gallery">
+        <h3>Signature Dining</h3>
+        <p>Made for sharing.</p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- LARGE RESTAURANT IMAGE -->
+<section class="photo-strip">
+  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85" alt="Restaurant atmosphere">
+  <div class="photo-strip-text">Moments Made Around The Table.</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <div class="footer-brand">DEMO <span>✦</span></div>
+        <p>
+          A place dedicated to serving delicious food,
+          memorable meals and great hospitality.
+        </p>
+
+        <div class="socials">
+          <a href="YOUR_INSTAGRAM_LINK" aria-label="Instagram">ig</a>
+          <a href="YOUR_FACEBOOK_LINK" aria-label="Facebook">fb</a>
+          <a href="YOUR_YOUTUBE_LINK" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="menufull.html">Full Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="YOUR_DELIVERY_POLICY_LINK">Delivery Policy</a>
+        <a href="YOUR_PRIVACY_POLICY_LINK">Privacy Policy</a>
+        <a href="YOUR_TERMS_LINK">Terms & Conditions</a>
+        <a href="YOUR_REFUND_POLICY_LINK">Refund Policy</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Stay Connected</h3>
+        <p>Subscribe for restaurant updates, offers and news.</p>
+
+        <form class="newsletter" id="newsletterForm">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Submit ↗</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 DEMO. All Rights Reserved.</span>
+      <span>Designed for great dining experiences.</span>
+    </div>
+
+  </div>
+
+  <div class="footer-wordmark">DEMO</div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a
+  href="https://wa.me/917510173642?text=Hello%20DEMO%20Restaurant%2C%20I%20would%20like%20to%20know%20more."
+  class="whatsapp"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contact on WhatsApp"
+>
+  <svg viewBox="0 0 32 32">
+    <path d="M16.02 3C8.86 3 3.04 8.82 3.04 15.98c0 2.28.6 4.5 1.73 6.46L3 29l6.72-1.76a12.94 12.94 0 0 0 6.3 1.62h.01c7.15 0 12.97-5.82 12.97-12.98A12.9 12.9 0 0 0 25.2 6.7 12.88 12.88 0 0 0 16.02 3Zm.01 23.67h-.01a10.76 10.76 0 0 1-5.48-1.5l-.4-.24-3.99 1.05 1.07-3.9-.26-.4a10.74 10.74 0 1 1 9.07 4.99Zm5.9-8.05c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.7.16-.22.32-.81 1.03-.99 1.24-.18.22-.36.24-.68.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.6-1.89-1.79-2.21-.18-.32-.02-.49.14-.65.15-.14.32-.37.48-.55.16-.18.21-.32.32-.54.1-.22.05-.41-.03-.57-.08-.16-.71-1.72-.97-2.36-.25-.62-.51-.54-.7-.55h-.6c-.22 0-.57.08-.87.4-.29.32-1.12 1.09-1.12 2.65s1.15 3.08 1.31 3.29c.16.22 2.26 3.45 5.48 4.84.77.33 1.37.53 1.84.68.77.25 1.47.21 2.02.13.62-.09 1.88-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.14-.29-.22-.61-.38Z"/>
+  </svg>
+</a>
+
+<script>
+/* WHATSAPP SETTINGS */
+const whatsappNumber = "917510173642";
+
+/* MOBILE NAVIGATION */
+const toggle = document.querySelector('.nav-toggle');
+const nav = document.querySelector('.nav-links');
+
+toggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('active');
+  toggle.textContent = open ? '✕' : '☰';
+  toggle.setAttribute('aria-expanded', String(open));
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('active');
+    toggle.textContent = '☰';
+    toggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* GALLERY SLIDER */
+const gallery = document.getElementById('galleryTrack');
+
+document.getElementById('galleryPrev').addEventListener('click', () => {
+  gallery.scrollBy({left:-260,behavior:'smooth'});
+});
+
+document.getElementById('galleryNext').addEventListener('click', () => {
+  gallery.scrollBy({left:260,behavior:'smooth'});
+});
+
+/* NEWSLETTER DEMO */
+document.getElementById('newsletterForm').addEventListener('submit', event => {
+  event.preventDefault();
+  alert('Thank you! This is a demo newsletter form.');
+});
+</script>
+
+</body>
+</html>
